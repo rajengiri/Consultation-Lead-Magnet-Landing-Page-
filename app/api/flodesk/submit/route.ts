@@ -6,6 +6,7 @@ const requiredFields = [
   flodeskFormConfig.fieldNames.email,
   flodeskFormConfig.fieldNames.whatsapp,
   flodeskFormConfig.fieldNames.businessName,
+  flodeskFormConfig.fieldNames.website,
 ] as const;
 
 function redirectToFormWithError(request: Request) {

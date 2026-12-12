@@ -9,19 +9,19 @@ export type LeadData = {
 };
 
 export const flodeskFormConfig = {
-  id: "6afe8066aae4dbf8b1851ddc",
-  rootClass: "ff-6afe8066aae4dbf8b1851ddc",
-  action: "https://form.flodesk.com/forms/6afe8066aae4dbf8b1851ddc/submit",
-  submitEndpoint: "https://form.flodesk.com/forms/6afe8066aae4dbf8b1851ddc/submit",
+  id: "6b1d207fb9c91bae93671803",
+  rootClass: "ff-6b1d207fb9c91bae93671803",
+  action: "https://form.flodesk.com/forms/6b1d207fb9c91bae93671803/submit",
+  submitEndpoint: "https://form.flodesk.com/forms/6b1d207fb9c91bae93671803/submit",
   successRedirect: "https://consultation.digitalrajen.com/thank-you",
   encodedConfig:
-    "eyJ0cmlnZ2VyIjp7Im1vZGUiOiJpbW1lZGlhdGVseSIsInZhbHVlIjowfSwib25TdWNjZXNzIjp7Im1vZGUiOiJyZWRpcmVjdCIsIm1lc3NhZ2UiOiIiLCJyZWRpcmVjdFVybCI6Imh0dHBzOi8vY29uc3VsdGF0aW9uLmRpZ2l0YWxyYWplbi5jb20vdGhhbmsteW91In0sImNvaSI6ZmFsc2UsInNob3dGb3JSZXR1cm5WaXNpdG9ycyI6dHJ1ZSwibm90aWZpY2F0aW9uIjpmYWxzZSwiZ2RwciI6eyJhY2NlcHRzTWFya2V0aW5nIjpmYWxzZSwicHJpdmFjeVBvbGljeSI6eyJlbmFibGVkIjpmYWxzZSwibWFuZGF0b3J5IjpmYWxzZX19LCJ0cmFja2luZ0NvbmZpZyI6eyJtZXRhUGl4ZWxJZCI6IiIsImNvb2tpZUJhbm5lckVuYWJsZWQiOmZhbHNlLCJnb29nbGVBbmFseXRpY3NJZCI6IiJ9fQ==",
+    "eyJ0cmlnZ2VyIjp7Im1vZGUiOiJpbW1lZGlhdGVseSIsInZhbHVlIjowfSwib25TdWNjZXNzIjp7Im1vZGUiOiJyZWRpcmVjdCIsIm1lc3NhZ2UiOiIiLCJyZWRpcmVjdFVybCI6Imh0dHBzOi8vY29uc3VsdGF0aW9uLmRpZ2l0YWxyYWplbi5jb20vdGhhbmsteW91In0sImNvaSI6ZmFsc2UsInNob3dGb3JSZXR1cm5WaXNpdG9ycyI6dHJ1ZSwibm90aWZpY2F0aW9uIjp0cnVlLCJnZHByIjp7ImFjY2VwdHNNYXJrZXRpbmciOmZhbHNlLCJwcml2YWN5UG9saWN5Ijp7ImVuYWJsZWQiOmZhbHNlLCJtYW5kYXRvcnkiOmZhbHNlfX0sInRyYWNraW5nQ29uZmlnIjp7Im1ldGFQaXhlbElkIjoiIiwiY29va2llQmFubmVyRW5hYmxlZCI6ZmFsc2UsImdvb2dsZUFuYWx5dGljc0lkIjoiIn19",
   fieldNames: {
     fullName: "firstName",
     email: "email",
     activeEmail: "fields.activeEmail",
     whatsapp: "fields.whatsappNumber",
-    businessName: "fields.companyBusinessName",
+    businessName: "fields.businessName",
     website: "fields.websiteOrFacebookUrl",
     message: "fields.anythingYouWantToSay",
     honeypot: "confirm_email_address",
