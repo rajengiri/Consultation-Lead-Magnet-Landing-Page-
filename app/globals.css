@@ -118,6 +118,50 @@
   text-wrap: balance;
 }
 
+[data-ff-el="root"] .fd-form-captcha {
+  margin-top: 1.25rem;
+  min-height: 4.5rem;
+  width: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--alternate);
+  color: var(--ink);
+}
+
+[data-ff-el="root"] .fd-form-captcha .fd-form-group:not([style*="display: none"]) {
+  margin: 0;
+}
+
+[data-ff-el="root"] .fd-form-captcha .fd-form-check {
+  display: flex;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+[data-ff-el="root"] .fd-form-captcha .fd-form-check__input {
+  position: static;
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  opacity: 1;
+  accent-color: var(--primary);
+}
+
+[data-ff-el="root"] .fd-form-captcha .fd-form-check__checkmark {
+  display: none;
+}
+
+[data-ff-el="root"] .fd-form-captcha .fd-form-check__label {
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

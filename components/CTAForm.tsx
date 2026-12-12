@@ -36,8 +36,8 @@ const fields: Array<{
   flodeskTab: string;
 }> = [
   { name: "fullName", label: "Full Name", placeholder: "Your full name", autoComplete: "name", required: true, flodeskName: flodeskFormConfig.fieldNames.fullName, flodeskTab: "firstName::fields.activeEmail" },
-  { name: "email", label: "Active Email", placeholder: "you@example.com", type: "email", autoComplete: "email", inputMode: "email", required: true, flodeskName: flodeskFormConfig.fieldNames.activeEmail, flodeskTab: "fields.activeEmail:firstName:fields.whatsappNumber" },
-  { name: "whatsapp", label: "WhatsApp Number", placeholder: "+977 98XXXXXXXX", autoComplete: "tel", inputMode: "tel", required: true, flodeskName: flodeskFormConfig.fieldNames.whatsapp, flodeskTab: "fields.whatsappNumber:email:fields.businessName" },
+  { name: "email", label: "Active Email", placeholder: "you@example.com", type: "email", autoComplete: "email", inputMode: "email", required: true, flodeskName: flodeskFormConfig.fieldNames.activeEmail, flodeskTab: "fields.activeEmail:email:fields.whatsappNumber" },
+  { name: "whatsapp", label: "WhatsApp Number", placeholder: "+977 98XXXXXXXX", autoComplete: "tel", inputMode: "tel", required: true, flodeskName: flodeskFormConfig.fieldNames.whatsapp, flodeskTab: "fields.whatsappNumber:fields.activeEmail:fields.businessName" },
   { name: "businessName", label: "Business Name", placeholder: "Your business name", autoComplete: "organization", required: true, flodeskName: flodeskFormConfig.fieldNames.businessName, flodeskTab: "fields.businessName:fields.whatsappNumber:fields.websiteOrFacebookUrl" },
   { name: "website", label: "Website or Facebook URL", placeholder: "yourwebsite.com or facebook.com/yourpage", inputMode: "url", required: true, flodeskName: flodeskFormConfig.fieldNames.website, flodeskTab: "fields.websiteOrFacebookUrl:fields.businessName:fields.anythingYouWantToSay" },
 ];
@@ -87,6 +87,25 @@ export default function CTAForm() {
     setErrors((current) => ({ ...current, [name]: error }));
   };
 
+  const focusFlodeskVerification = () => {
+    let attempts = 0;
+    const timer = window.setInterval(() => {
+      attempts += 1;
+      const checkbox = document.querySelector<HTMLInputElement>(
+        `.${flodeskFormConfig.rootClass} .fd-form-captcha .fd-form-group:not([style*="display: none"]) input[type="checkbox"]`,
+      );
+
+      if (checkbox) {
+        window.clearInterval(timer);
+        checkbox.tabIndex = 0;
+        checkbox.closest(".fd-form-captcha")?.scrollIntoView({ behavior: "smooth", block: "center" });
+        checkbox.focus({ preventScroll: true });
+      } else if (attempts >= 50) {
+        window.clearInterval(timer);
+      }
+    }, 100);
+  };
+
   return (
     <section id="form" className="section-space scroll-mt-4 bg-slate-50" aria-labelledby="form-heading">
       <div className="page-shell">
@@ -119,6 +138,7 @@ export default function CTAForm() {
                   action={flodeskFormConfig.action}
                   method="post"
                   data-ff-el="form"
+                  onSubmit={focusFlodeskVerification}
                 >
                   <div className={`${flodeskFormConfig.rootClass}__content fd-form-content`} data-ff-el="content">
                 <div className={`${flodeskFormConfig.rootClass}__fields grid gap-5 sm:grid-cols-2`} data-ff-el="fields">
@@ -193,15 +213,6 @@ export default function CTAForm() {
               />
             </div>
 
-                <label className="mt-4 flex cursor-pointer items-center justify-center gap-2 text-sm font-medium text-body">
-                  <input
-                    type="checkbox"
-                    required
-                    aria-required="true"
-                    className="h-4 w-4 rounded-sm border-line accent-primary focus-visible:outline-hidden focus-visible:ring-4 focus-visible:ring-blue-200"
-                  />
-                  <span>I am not a robot</span>
-                </label>
                 <div className={`${flodeskFormConfig.rootClass}__footer`} data-ff-el="footer">
                   <button
                     type="submit"
