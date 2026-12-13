@@ -78,6 +78,26 @@ export default function CTAForm() {
     }
   }, []);
 
+  useEffect(() => {
+    const root = document.querySelector(`.${flodeskFormConfig.rootClass}`);
+    if (!root) return;
+
+    const placeVerificationBeforeSubmit = () => {
+      const verification = root.querySelector(".fd-form-captcha");
+      const footer = root.querySelector('[data-ff-el="footer"]');
+
+      if (verification && footer && verification.nextElementSibling !== footer) {
+        footer.parentNode?.insertBefore(verification, footer);
+      }
+    };
+
+    const observer = new MutationObserver(placeVerificationBeforeSubmit);
+    observer.observe(root, { childList: true, subtree: true });
+    placeVerificationBeforeSubmit();
+
+    return () => observer.disconnect();
+  }, []);
+
   const updateField = (name: FieldName, value: string) => {
     setValues((current) => ({ ...current, [name]: value }));
   };
