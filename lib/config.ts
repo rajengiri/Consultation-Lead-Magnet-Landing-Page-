@@ -24,7 +24,7 @@ export const siteConfig = {
     hero: {
       heading: "You Don't Receive Order !",
       subheadingBefore: "Get a",
-      subheadingHighlight: "30 minutes Free AI Marketing Plan",
+      subheadingHighlight: "45 minutes Free AI Marketing Plan",
       subheadingAfter: "for Your Business.",
       description: [
         "This is a free one-to-one call for small and medium business owners who are struggling to sell their products or services.",
