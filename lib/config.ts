@@ -74,7 +74,7 @@ export const siteConfig = {
   ],
   showUrgency: false,
   urgencyText: "",
-  youtubeUrl: "https://www.youtube.com/watch?v=TsRuk2G-We4",
+  youtubeUrl: "https://www.youtube.com/watch?v=eeHttrnfPRg",
   // Paste the WhatsApp number here using digits only, including country code, with no + sign.
   whatsappNumber: "9779851034580",
 } as const;
