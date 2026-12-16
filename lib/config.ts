@@ -22,7 +22,7 @@ export const siteConfig = {
   copy: {
     cta: "Book My Free Consultation",
     hero: {
-      heading: "You Don't Receive Order !",
+      heading: "Do you want to grow your business using Digital Marketing and Ai tools? If so,",
       subheadingBefore: "Get a",
       subheadingHighlight: "45 minutes Free AI Marketing Plan",
       subheadingAfter: "for Your Business.",

@@ -39,13 +39,13 @@ const fields: Array<{
   { name: "email", label: "Active Email", placeholder: "you@example.com", type: "email", autoComplete: "email", inputMode: "email", required: true, flodeskName: flodeskFormConfig.fieldNames.activeEmail, flodeskTab: "fields.activeEmail:email:fields.whatsappNumber" },
   { name: "whatsapp", label: "WhatsApp Number", placeholder: "+977 98XXXXXXXX", autoComplete: "tel", inputMode: "tel", required: true, flodeskName: flodeskFormConfig.fieldNames.whatsapp, flodeskTab: "fields.whatsappNumber:fields.activeEmail:fields.businessName" },
   { name: "businessName", label: "Business Name", placeholder: "Your business name", autoComplete: "organization", required: true, flodeskName: flodeskFormConfig.fieldNames.businessName, flodeskTab: "fields.businessName:fields.whatsappNumber:fields.websiteOrFacebookUrl" },
-  { name: "website", label: "Website or Facebook URL", placeholder: "yourwebsite.com or facebook.com/yourpage", inputMode: "url", required: true, flodeskName: flodeskFormConfig.fieldNames.website, flodeskTab: "fields.websiteOrFacebookUrl:fields.businessName:fields.anythingYouWantToSay" },
+  { name: "website", label: "Website or Facebook URL", placeholder: "yourwebsite.com or facebook.com/yourpage", inputMode: "url", flodeskName: flodeskFormConfig.fieldNames.website, flodeskTab: "fields.websiteOrFacebookUrl:fields.businessName:fields.anythingYouWantToSay" },
 ];
 
 function validateField(name: FieldName, value: string): string {
   const trimmed = value.trim();
 
-  if (["fullName", "email", "whatsapp", "businessName", "website"].includes(name) && !trimmed) {
+  if (["fullName", "email", "whatsapp", "businessName"].includes(name) && !trimmed) {
     return "This field is required.";
   }
   if (name === "email" && trimmed && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
@@ -172,7 +172,7 @@ export default function CTAForm() {
                     </label>
                     <input
                       id={field.name}
-                      name={field.flodeskName}
+                      name={field.name === "website" ? "website" : field.flodeskName}
                       type={field.type ?? "text"}
                       maxLength={255}
                       inputMode={field.inputMode}
@@ -220,6 +220,11 @@ export default function CTAForm() {
                 type="hidden"
                 name={flodeskFormConfig.fieldNames.email}
                 value={values.email}
+              />
+              <input
+                type="hidden"
+                name={flodeskFormConfig.fieldNames.website}
+                value={values.website.trim() || "Not provided"}
               />
               <input
                 id="company"
