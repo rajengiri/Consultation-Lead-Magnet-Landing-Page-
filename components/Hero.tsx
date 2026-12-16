@@ -6,7 +6,7 @@ export default function Hero() {
   return (
     <section className="hero-surface overflow-hidden border-b border-line py-12 sm:py-16 lg:py-20">
       <div className="page-shell animate-fade-up text-center">
-        <h1 className="mx-auto max-w-5xl text-balance text-[clamp(2.4rem,8vw,5rem)] font-extrabold leading-[1.02] tracking-[-0.055em] text-ink">
+        <h1 className="mx-auto max-w-5xl text-balance text-[clamp(2rem,6vw,4rem)] font-extrabold leading-[1.02] tracking-[-0.055em] text-[#7a14ff]">
           {hero.heading}
         </h1>
         <h2 className="mx-auto mt-5 max-w-4xl text-balance text-[clamp(1.65rem,5.5vw,3.25rem)] font-extrabold leading-[1.08] tracking-[-0.04em] text-ink">
